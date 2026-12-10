@@ -24,6 +24,30 @@
           "value": "该猜想给出了等概率最小值–加法过程中，有限深度根值分布的严格次序。同行各项的归一化因子相同，因此相应的概率也严格递减。前两行都含有相等的相邻项，所以深度三是最小的统一起点。"
         }
       },
+      "review": {
+        "boundary_cases": "Depth three and k = 1 are included, and the upper strict bound admits k = 2^n-1 so the last column is compared. Source rows one and two contain ties, in agreement with the cutoff. Source FORMULA begins with T(0,1)=1, matching the recursive leaf convention.",
+        "correspondence": {
+          "conclusion": "The formula in each decoded language states T(n,k)>T(n,k+1). The frozen Lean conclusion is the same strict inequality written with the smaller count first.",
+          "correspondence": "The two indexed tree constructors directly encode the fixed source shape, labels and ordered child positions. The evaluator matches the three source cases, and the subtype count is the source labeling count. All ranges and the strict comparison have exact counterparts in wishpool_target_prop.",
+          "definitions": "The fixed perfect plane tree has one leaf at zero and a labeled root with two ordered, equally deep subtrees at successor depth. The operator choices are plus and min. Recursive evaluation gives one at leaves and applies each internal label. Nat.card of a root-value subtype counts exactly the assignments.",
+          "hypotheses": "The final Lean binder ranges over natural n and k, with the three guards 3 ≤ n, 1 ≤ k and k < 2^n. These guards encode every source pair and require no random choices, extra positivity premise or upper depth cutoff.",
+          "reviewer": "site-review-RAqT7094FrcpEMWvg0sRU-U0yLofE7XF8bfiZgyBj4k",
+          "scope": "The target is the complete historical strict-monotonicity conjecture of the A400584 entry. That entry also reports weak decrease, a log-concavity counterexample, formulas and the independently posed Bala product identity. The latter is a separate historical question reported as proved. Its original formula and the companion note proof page remain to be located separately.",
+          "source_statement": "OEIS A400584 revision 28 COMMENTS paragraph 4 (archived HTML line 206) states “Conjecture: T(n,k) > T(n,k+1) for n >= 3 and 1 <= k < 2^n.” The NAME and first COMMENT supply the counting convention."
+        },
+        "dependencies": "The frozen target uses Mathlib, an operator type, depth-indexed ordered trees, structural evaluation and Nat.card. Trureturing’s pinned result is used only by the separate solution. The candidate identifies the exact source counts by mutually inverse evaluation-preserving maps. Its formal verification awaits problem-repository CI.",
+        "domains": "Natural indices represent integer depths and positive root-value columns. Counts are natural numbers, with one depth-zero leaf and with finite cardinality at each depth. Each recursive successor has a two-element operator choice and an ordered pair of finite earlier-depth trees.",
+        "evidence": {
+          "audit_sha256": "0610c0b0b717310f3a0f9babd307d780ddbdcc013220414f9c4d961f9fe01dc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c83858957f5c1ac88f9e78afaef7cd6a3e368513d611a5bae4c3f8cb0f7514e"
+        },
+        "nonvacuity": "There are seven adjacent pairs at depth three alone, and the source lists positive counts for the whole row. Each fixed-depth tree family contains finitely many labelings and is inhabited. The target asserts unbounded depth and all supported adjacent columns.",
+        "preparer": "site-publication-01a8ab3d0735575bb9622d9cd49287f044e7898c",
+        "reviewer": "site-review-RAqT7094FrcpEMWvg0sRU-U0yLofE7XF8bfiZgyBj4k",
+        "source_sha256": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3",
+        "target_digest": "ae99bde596f5562cde2209c415ca1a12e7f76ae5676495375fbabbbd443a2e86"
+      },
       "source": {
         "authors": [
           "J. R. G. Mendonça"
@@ -34,7 +58,7 @@
         "revision": "01a8ab3d0735575bb9622d9cd49287f044e7898c",
         "sha256": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae99bde596f5562cde2209c415ca1a12e7f76ae5676495375fbabbbd443a2e86"
     }
   }
