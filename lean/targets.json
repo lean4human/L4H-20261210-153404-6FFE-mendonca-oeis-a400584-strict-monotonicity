@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153404-6FFE-mendonca-oeis-a400584-strict-monotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take a perfect ordered binary tree of depth $n$, with all leaves at depth $n$. Label each internal vertex with either addition or minimum. Give each leaf value $1$ and evaluate each internal vertex by applying its label to the values of its two children. Let $T(n,k)$ be the number of labelings with root value $k$, counting left and right positions separately.\n\nProve that the counts decrease strictly along every row from depth three onward:\n$$\nT(n,k)>T(n,k+1)\\qquad (n\\ge 3,\\quad 1\\le k<2^n).\n$$",
+          "title": "Mendonça’s conjecture on strict decrease in the min-plus configuration triangle (OEIS A400584)",
+          "value": "The conjecture orders the entire finite-depth root-value distribution in the fair min-plus process. The normalization is the same for every column of a given row, so the same strict ordering holds for the probabilities. The first two rows contain ties, making depth three the sharp uniform cutoff."
+        },
+        "zh": {
+          "statement": "取一棵深度为 $n$ 的有序满二叉树，所有叶子都在第 $n$ 层。每个内部顶点的标签是加法或取最小值。令每个叶子的值为 $1$，再由每个内部顶点的标签对它的两个子节点的值作运算。记根节点的值等于 $k$ 的标记方案数为 $T(n,k)$，计数时区分左右位置。\n\n证明从深度三起，各行的计数都严格递减：\n$$\nT(n,k)>T(n,k+1)\\qquad (n\\ge 3,\\quad 1\\le k<2^n).\n$$",
+          "title": "Mendonça 的最小值–加法配置三角形行内严格递减猜想（OEIS A400584）",
+          "value": "该猜想给出了等概率最小值–加法过程中，有限深度根值分布的严格次序。同行各项的归一化因子相同，因此相应的概率也严格递减。前两行都含有相等的相邻项，所以深度三是最小的统一起点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. R. G. Mendonça"
+        ],
+        "locator": "OEIS A400584, revision 28, COMMENTS, fourth paragraph, beginning “Conjecture”. NAME and COMMENTS, first paragraph, give the counting convention.",
+        "path": "README.md",
+        "prior_credit": "Mendonça posed the strict conjecture and reported the finite computations. The same OEIS paragraph credits Albert Chen and independently Tam Cheetham-West with weak decrease, as reported by Auffinger and Cable. The cited Trureturing theorem MendoncaMinPlusTriangle.result proves the full strict conjecture.",
+        "revision": "01a8ab3d0735575bb9622d9cd49287f044e7898c",
+        "sha256": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3"
+      },
+      "state": "preparing",
+      "target_digest": "ae99bde596f5562cde2209c415ca1a12e7f76ae5676495375fbabbbd443a2e86"
+    }
+  }
 }
