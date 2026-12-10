@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take a perfect ordered binary tree of depth $n$, with all leaves at depth $n$.",
+      "id": "ordered-perfect-tree",
+      "lean_fragment": "inductive A400584Tree : ℕ → Type\n  | leaf : A400584Tree 0\n  | node {n : ℕ} (op : A400584Op) (left right : A400584Tree n) : A400584Tree (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Label each internal vertex with either addition or minimum.",
+      "id": "internal-labels",
+      "lean_fragment": "inductive A400584Op\n  | plus\n  | min",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give each leaf value $1$ and evaluate each internal vertex by applying its label to the values of its two children.",
+      "id": "root-evaluation",
+      "lean_fragment": "def a400584Value : {n : ℕ} → A400584Tree n → ℕ\n  | _, .leaf => 1\n  | _, .node .plus left right => a400584Value left + a400584Value right\n  | _, .node .min left right => min (a400584Value left) (a400584Value right)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(n,k)$ be the number of labelings with root value $k$, counting left and right positions separately.",
+      "id": "root-value-count",
+      "lean_fragment": "noncomputable def a400584Count (n k : ℕ) : ℕ :=\n  Nat.card {t : A400584Tree n // a400584Value t = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $n$ and $k$ are natural numbers with $n\\ge 3$ and $1\\le k<2^n$.",
+      "id": "all-natural-indices",
+      "lean_fragment": "∀ n k : ℕ, 3 ≤ n → 1 ≤ k → k < 2 ^ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the counts decrease strictly along every row from depth three onward:\n$$\nT(n,k)>T(n,k+1)\\qquad (n\\ge 3,\\quad 1\\le k<2^n).\n$$",
+      "id": "strict-adjacent-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 3 ≤ n → 1 ≤ k → k < 2 ^ n → a400584Count n (k + 1) < a400584Count n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Depth counts edges from the root. The depth-zero convention is a single leaf of value $1$.",
+      "id": "zero-depth-convention",
+      "lean_fragment": "| _, .leaf => 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01a8ab3d0735575bb9622d9cd49287f044e7898c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the entire adjacent strict-monotonicity conjecture using finite counts of ordered internal-vertex labelings and natural depth and column indices. The registered Trureturing result proves the same full statement, and the prepared solution transports the counts through an evaluation-preserving equivalence of tree labelings.",
+      "credit": "J. R. G. Mendonça stated the strict conjecture in OEIS A400584, revision 28, COMMENTS paragraph 4, in 2026. The entry credits Albert Chen and independently Tam Cheetham-West for weak decrease, as reported by Auffinger and Cable. Trureturing proves the full strict claim in the fixed MendoncaMinPlusTriangle.result declaration.",
+      "motivation": "The counts give the finite-depth distribution of the fair min-plus binary tree process after division by the common row total. Strict decrease orders every adjacent pair of probabilities from depth three. The first two rows contain ties, so the cutoff is sharp for uniform strict decrease.",
+      "statement": "Take a perfect ordered binary tree of depth $n$, with all leaves at depth $n$. Label each internal vertex with either addition or minimum. Give each leaf value $1$ and evaluate each internal vertex by applying its label to the values of its two children. Let $T(n,k)$ be the number of labelings with root value $k$, counting left and right positions separately.\n\nProve that the counts decrease strictly along every row from depth three onward:\n$$\nT(n,k)>T(n,k+1)\\qquad (n\\ge 3,\\quad 1\\le k<2^n).\n$$",
+      "title": "Mendonça’s conjecture on strict decrease in the min-plus configuration triangle (OEIS A400584)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题用有序完美二叉树的内部顶点标记方案计数，完整表达对自然数深度及列下标的相邻严格递减猜想。Trureturing 的固定声明证明了全部范围，候选解答通过保持根值的标记方案等价来转移已有证明。",
+      "credit": "J. R. G. Mendonça 于 2026 年在 OEIS A400584 第 28 版 COMMENTS 第 4 段提出严格递减猜想。该段还依据 Auffinger 与 Cable 的转述，将弱递减归功于 Albert Chen 以及独立发现这一结论的 Tam Cheetham-West。完整严格递减的形式化解答归功于 Trureturing 的固定声明 MendoncaMinPlusTriangle.result。",
+      "motivation": "各行的计数除以共同的行和即得到等概率最小值–加法二叉树过程的有限深度根值分布。从深度三起，该猜想规定所有相邻概率的严格次序。前两行存在相等项，因此统一严格递减的起始深度三恰为最小值。",
+      "statement": "取一棵深度为 $n$ 的有序满二叉树，所有叶子都在第 $n$ 层。每个内部顶点的标签是加法或取最小值。令每个叶子的值为 $1$，再由每个内部顶点的标签对它的两个子节点的值作运算。记根节点的值等于 $k$ 的标记方案数为 $T(n,k)$，计数时区分左右位置。\n\n证明从深度三起，各行的计数都严格递减：\n$$\nT(n,k)>T(n,k+1)\\qquad (n\\ge 3,\\quad 1\\le k<2^n).\n$$",
+      "title": "Mendonça 的最小值–加法配置三角形行内严格递减猜想（OEIS A400584）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153404-6FFE-mendonca-oeis-a400584-strict-monotonicity",
+  "review_scope": {
+    "boundary_cases": "Depth three and k = 1 are included, and the upper strict bound admits k = 2^n-1 so the last column is compared. Source rows one and two contain ties, in agreement with the cutoff. Source FORMULA begins with T(0,1)=1, matching the recursive leaf convention.",
+    "correspondence": {
+      "conclusion": "The formula in each decoded language states T(n,k)>T(n,k+1). The frozen Lean conclusion is the same strict inequality written with the smaller count first.",
+      "correspondence": "The two indexed tree constructors directly encode the fixed source shape, labels and ordered child positions. The evaluator matches the three source cases, and the subtype count is the source labeling count. All ranges and the strict comparison have exact counterparts in wishpool_target_prop.",
+      "definitions": "The fixed perfect plane tree has one leaf at zero and a labeled root with two ordered, equally deep subtrees at successor depth. The operator choices are plus and min. Recursive evaluation gives one at leaves and applies each internal label. Nat.card of a root-value subtype counts exactly the assignments.",
+      "hypotheses": "The final Lean binder ranges over natural n and k, with the three guards 3 ≤ n, 1 ≤ k and k < 2^n. These guards encode every source pair and require no random choices, extra positivity premise or upper depth cutoff.",
+      "reviewer": "site-review-RAqT7094FrcpEMWvg0sRU-U0yLofE7XF8bfiZgyBj4k",
+      "scope": "The target is the complete historical strict-monotonicity conjecture of the A400584 entry. That entry also reports weak decrease, a log-concavity counterexample, formulas and the independently posed Bala product identity. The latter is a separate historical question reported as proved. Its original formula and the companion note proof page remain to be located separately.",
+      "source_statement": "OEIS A400584 revision 28 COMMENTS paragraph 4 (archived HTML line 206) states “Conjecture: T(n,k) > T(n,k+1) for n >= 3 and 1 <= k < 2^n.” The NAME and first COMMENT supply the counting convention."
+    },
+    "dependencies": "The frozen target uses Mathlib, an operator type, depth-indexed ordered trees, structural evaluation and Nat.card. Trureturing’s pinned result is used only by the separate solution. The candidate identifies the exact source counts by mutually inverse evaluation-preserving maps. Its formal verification awaits problem-repository CI.",
+    "domains": "Natural indices represent integer depths and positive root-value columns. Counts are natural numbers, with one depth-zero leaf and with finite cardinality at each depth. Each recursive successor has a two-element operator choice and an ordered pair of finite earlier-depth trees.",
+    "nonvacuity": "There are seven adjacent pairs at depth three alone, and the source lists positive counts for the whole row. Each fixed-depth tree family contains finitely many labelings and is inhabited. The target asserts unbounded depth and all supported adjacent columns.",
+    "preparer": "site-publication-01a8ab3d0735575bb9622d9cd49287f044e7898c",
+    "reviewer": "site-review-RAqT7094FrcpEMWvg0sRU-U0yLofE7XF8bfiZgyBj4k",
+    "source_sha256": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3",
+    "target_digest": "ae99bde596f5562cde2209c415ca1a12e7f76ae5676495375fbabbbd443a2e86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. R. G. Mendonça"
+    ],
+    "locator": "OEIS A400584, revision 28, COMMENTS, fourth paragraph, beginning “Conjecture”. NAME and COMMENTS, first paragraph, give the counting convention.",
+    "path": "README.md",
+    "prior_credit": "Mendonça posed the strict conjecture and reported the finite computations. The same OEIS paragraph credits Albert Chen and independently Tam Cheetham-West with weak decrease, as reported by Auffinger and Cable. The cited Trureturing theorem MendoncaMinPlusTriangle.result proves the full strict conjecture.",
+    "revision": "01a8ab3d0735575bb9622d9cd49287f044e7898c",
+    "sha256": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3"
+  },
+  "source_digest": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3",
+  "sources": {
+    "README.md": {
+      "sha256": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The operator choices at an internal vertex. -/\ninductive A400584Op\n  | plus\n  | min\n\n/-- The labelings of a perfect ordered binary tree, indexed by its depth. -/\ninductive A400584Tree : ℕ → Type\n  | leaf : A400584Tree 0\n  | node {n : ℕ} (op : A400584Op) (left right : A400584Tree n) : A400584Tree (n + 1)\n\n/-- Evaluate from leaves of value one, applying the chosen operator at each vertex. -/\ndef a400584Value : {n : ℕ} → A400584Tree n → ℕ\n  | _, .leaf => 1\n  | _, .node .plus left right => a400584Value left + a400584Value right\n  | _, .node .min left right => min (a400584Value left) (a400584Value right)\n\n/-- Count the labelings of the tree of depth n whose root has value k. -/\nnoncomputable def a400584Count (n k : ℕ) : ℕ :=\n  Nat.card {t : A400584Tree n // a400584Value t = k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 3 ≤ n → 1 ≤ k → k < 2 ^ n → a400584Count n (k + 1) < a400584Count n k\n",
+    "state": "preparing",
+    "target_digest": "ae99bde596f5562cde2209c415ca1a12e7f76ae5676495375fbabbbd443a2e86"
+  },
+  "target_id": "proposition"
+}
