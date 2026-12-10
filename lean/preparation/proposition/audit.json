@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the sole constructor is leaf. At successor depth each child is of predecessor depth, so all leaves are equally deep.",
+      "clause": "ordered-perfect-tree",
+      "conclusion": "Every constructor value represents a labeling of precisely the fixed ordered tree of its indexed depth.",
+      "definitions": "A leaf is the depth-zero tree. A node has a left and a right subtree of the same depth, yielding the complete plane binary tree in NAME.",
+      "dependencies": "The inductive type uses natural-number successor and the two-element operator type. No external mathematical theorem is needed for the definition.",
+      "hypotheses": "The only shape restriction is perfect binary depth. Both child positions are retained as distinct ordered constructor arguments.",
+      "nonvacuity": "The leaf exists and repeated plus-labeled nodes construct an element at every depth. Finite ordered choices give genuine finite families.",
+      "quantifiers": "Every natural depth has its own indexed tree type and the final assertion ranges over all depths at least three.",
+      "scope_and_credit": "Source NAME and COMMENTS paragraph 1, archived HTML lines 131 and 200, fix Mendonça’s complete plane tree and ordered convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf has no operator parameter. At positive depth the root and both recursive child trees determine every internal label.",
+      "clause": "internal-labels",
+      "conclusion": "The constructor families retain each operator assignment, even when distinct assignments evaluate to an identical root value.",
+      "definitions": "A400584Op contains exactly plus and min, and A400584Tree.node carries an operator at the root of every internal subtree.",
+      "dependencies": "Only the operator and indexed tree definitions enter this clause. Neither a recurrence nor a monotonicity result is assumed.",
+      "hypotheses": "There is no probabilistic assumption for counting. The source permits either of the two labels at each internal vertex.",
+      "nonvacuity": "Both labels are inhabited. At depth one there are two possible labelings, in agreement with source row one.",
+      "quantifiers": "Each internal vertex independently takes one of the two labels. The final universal claim counts all such choices.",
+      "scope_and_credit": "Source NAME and COMMENTS paragraphs 1–2, archived HTML lines 131, 200 and 202, enumerate the two allowed labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf returns one. At depth one a min-labeled root returns one and a plus-labeled root returns two, matching the entry.",
+      "clause": "root-evaluation",
+      "conclusion": "The resulting natural number is exactly the value at the root obtained by applying all vertex operators from the leaves upward.",
+      "definitions": "The leaf value is one, a plus node adds the two recursively evaluated child values and a min node takes their minimum.",
+      "dependencies": "Natural-number addition, minimum and structural recursion suffice. The definition has no dependence on an anticipated strict inequality.",
+      "hypotheses": "The input is an actual ordered labeling with two children at each internal node. The evaluator has no additional numerical premises.",
+      "nonvacuity": "Evaluation is total on the inductive family. For every depth an all-min labeling has value one and an all-plus labeling has value 2^n.",
+      "quantifiers": "Evaluation is defined for every natural depth and every tree of that depth by recursion on its constructors.",
+      "scope_and_credit": "Mendonça gives the leaf value and operators in NAME and describes evaluation in COMMENTS paragraph 1 (HTML lines 131 and 200).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The depth-zero subtype has one member for k = 1 and zero for other k. The source support is 1 through 2^n at positive depth.",
+      "clause": "root-value-count",
+      "conclusion": "Each distinct qualifying labeling contributes one to T(n,k), corresponding precisely to the number of configurations in the source.",
+      "definitions": "Nat.card counts the subtype of all ordered labeled trees whose recursively computed root value equals k. The subtype preserves the tree itself.",
+      "dependencies": "This uses the indexed tree, root-value function and Mathlib Nat.card. Counting is valid for finite families without inserting a proof of the claim into the target.",
+      "hypotheses": "The tree shape is fixed by its depth, internal labels are exactly plus or min and exchanged children remain distinct unless the labeling itself coincides.",
+      "nonvacuity": "The depth-zero tree family has one element. At successor depth the two operator choices and a product of two finite preceding tree families remain finite, as also realized in the fixed upstream treeFintype.",
+      "quantifiers": "The count is defined for every pair of natural indices, and the claim compares it on the full stated range of adjacent columns.",
+      "scope_and_credit": "NAME and COMMENTS paragraph 1 (HTML lines 131 and 200) supply the source counting interpretation. FORMULA line 255 supplies zero extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth three is included, k = 1 is included, and k = 2^n-1 is the last possible starting index, so the pair ending at 2^n is included.",
+      "clause": "all-natural-indices",
+      "conclusion": "Every pair in the source interval is included in the asserted strict decrease of the count at successive root values.",
+      "definitions": "The depth index n specifies the tree family. The root-value column k is an integer in the count support, represented by a natural number.",
+      "dependencies": "Natural-number order and exponentiation express the source bounds. The hypotheses introduce no finite upper bound on n and no extra conditions.",
+      "hypotheses": "The hypotheses are exactly n at least three, k at least one and k strictly below two to the power n.",
+      "nonvacuity": "At n = 3 there are seven admissible adjacent pairs with k from one through seven. The guards do not make the assertion vacuous.",
+      "quantifiers": "Both n and k are universally quantified natural numbers, with every admissible pair covered by the three implications.",
+      "scope_and_credit": "COMMENTS paragraph 4, HTML line 206, explicitly gives these bounds. The finite checks through depth twelve are historical evidence for Mendonça’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and second rows have ties as reported in EXAMPLE. The third row is included, and the final comparison is with the count at 2^n.",
+      "clause": "strict-adjacent-inequality",
+      "conclusion": "T(n,k)>T(n,k+1) and a400584Count n (k+1)<a400584Count n k express the same strict directional comparison.",
+      "definitions": "The two counts have the identical ordered-tree and root evaluation definitions. The second column is the natural successor k + 1.",
+      "dependencies": "The target contains the finite counts and natural-number inequality. The prior proof is external to this target and the solution transports its exact claim.",
+      "hypotheses": "Strict decrease is asserted starting at depth three with k between one and the last starting column 2^n-1 inclusive.",
+      "nonvacuity": "For example n = 3, k = 1 gives the reported counts 39 and 25. The proposition covers the unbounded sequence of later depths as well.",
+      "quantifiers": "For every natural n and k satisfying the three source guards, the conclusion compares exactly two adjacent counts at that fixed depth.",
+      "scope_and_credit": "COMMENTS paragraph 4 explicitly names the strict conjecture and attributes weak decrease to Chen and independently Cheetham-West. The full strict result is credited to Trureturing’s fixed result theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth zero there are no internal vertices and precisely one empty labeling of the single leaf. The source recurrence uses that initial row.",
+      "clause": "zero-depth-convention",
+      "conclusion": "The only depth-zero labeling evaluates to one, hence the root-value count agrees with the source initial condition T(0,1)=1.",
+      "definitions": "A400584Tree.leaf is indexed by zero and a400584Value leaf is one. The node constructor increases depth by one edge.",
+      "dependencies": "The leaf and node constructors plus a400584Value and Nat.card already encode the initial condition, without any additional axiom.",
+      "hypotheses": "Depth zero is an initial convention for the counting family. The conjecture itself retains the explicit lower depth guard three.",
+      "nonvacuity": "The unique leaf directly supplies a witness at depth zero, and the two-child node builds each later depth from earlier ones.",
+      "quantifiers": "The zero-depth boundary is part of the recursive definitions for all natural depths, while the comparison is quantified from depth three.",
+      "scope_and_credit": "FORMULA, HTML line 255, explicitly states T(0,1)=1. Source NAME and COMMENTS paragraph 1 describe the depth convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c83858957f5c1ac88f9e78afaef7cd6a3e368513d611a5bae4c3f8cb0f7514e",
+  "repository": "lean4human/L4H-20261210-153404-6FFE-mendonca-oeis-a400584-strict-monotonicity",
+  "reviewer_operation": "site-review-RAqT7094FrcpEMWvg0sRU-U0yLofE7XF8bfiZgyBj4k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A400584 entry was independently checked against the frozen README and Target.lean. NAME and COMMENTS paragraph 1 specify the ordered perfect-tree shape, allowed operators, unit leaves, recursive evaluation and count. COMMENTS paragraph 4 gives the exact universally quantified strict conjecture with lower depth and two column bounds. FORMULA supplies the initial row, and EXAMPLE corroborates the cutoff. All seven frozen clauses are anchored to continuous README and Lean substrings and collectively preserve each substantive definition, domain, assumption and comparison. The entry reports the weak result and the Bala identity separately, as resolved statements. The original strict conjecture remains the correct historical classification for this target. The saved publication credits the source proposer and independently identifies the full fixed Trureturing proof as prior-solution.",
+  "source_digest": "cf1139bb3e35d69b5aef1e54ac48137ca0d1dcbdbf2b8bc66273ed304a9fabd3",
+  "target_id": "proposition"
+}
